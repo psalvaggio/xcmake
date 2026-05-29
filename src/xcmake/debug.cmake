@@ -1,0 +1,11 @@
+include_guard(GLOBAL)
+
+macro(xdump_vars)
+  block(SCOPE_FOR VARIABLES)
+    get_cmake_property(_variableNames VARIABLES)
+    list(SORT _variableNames)
+    foreach (_variableName ${_variableNames})
+      message(STATUS "${_variableName}=${${_variableName}}")
+    endforeach()
+  endblock()
+endmacro()
